@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "subject": "benchmark_hidden_labels",
+  "artifact_digest": "sha256:c26c3ea15d3f96660f5b5191507083d29aaa6c18942b6535eac5b9ad5a61ddae",
+  "reviewer": "project_researcher",
+  "approved_at_utc": "2026-09-10T15:25:58Z",
+  "decision": "approved"
+}

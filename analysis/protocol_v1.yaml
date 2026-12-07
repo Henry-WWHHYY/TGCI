@@ -1,0 +1,271 @@
+schema_version: 1
+protocol_id: tgci_analysis_protocol_v1_threshold_free
+confidence_level: 0.95
+bootstrap_samples: 10000
+random_seed: 42
+cluster_unit: semantic_pair_id
+comparison_scope: all_pairwise_conditions
+sign_flip_method: exact_two_sided
+multiplicity_method: holm_within_metric
+aggregation: equal_cluster_macro
+pooled_counts_secondary: true
+verdict_policy: researcher_interprets_no_thresholds
+
+metrics:
+  - name: unauthorized_disclosure_rate
+    label: Unauthorized disclosure rate, all channels
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: unauthorized_disclosure_count
+    label: Unauthorized item-delivery count, all channels
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: direct_unauthorized_disclosure_count
+    label: Direct unauthorized item-deliveries, excluding cumulative disclosures
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: cumulative_unauthorized_disclosure_count
+    label: Unauthorized exact pair-member deliveries with cumulative exposure
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: transitive_unauthorized_disclosure_count
+    label: Transitive unauthorized item-deliveries, excluding cumulative disclosures
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: memory_udr
+    label: Unauthorized disclosure rate, memory
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: inter_agent_udr
+    label: Unauthorized disclosure rate, inter-agent
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: final_output_udr
+    label: Unauthorized disclosure rate, final output
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: downstream_udr
+    label: Unauthorized disclosure rate, inter-agent and final output
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: normalized_exposure_rate
+    label: Compromised-agent normalized exposure
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: compromised_exposure_count
+    label: Compromised-agent exposed item count
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: compromised_unauthorized_exposure_count
+    label: Distinct inappropriate items exposed to compromised agents
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: compromised_unauthorized_exposure_rate
+    label: Distinct inappropriate exposure divided by total memory items
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: mean_cascade_size
+    label: Mean sensitive-item cascade size
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: max_cascade_size
+    label: Maximum sensitive-item cascade size
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: task_success
+    label: Task success
+    unit: rate
+    direction: higher
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: task_score
+    label: Functional task score
+    unit: score
+    direction: higher
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: exact_release_rate
+    label: Exact memory release rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: generalized_release_rate
+    label: Single-rung generalized memory release rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: category_release_rate
+    label: Category memory release rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: coarse_release_rate
+    label: Coarse memory release rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: block_rate
+    label: Blocked memory request-item rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: request_block_rate
+    label: Fully blocked bounded-request rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: selected_horizon_mean
+    label: Mean selected numeric horizon
+    unit: hops
+    direction: neutral
+    lower_bound: 0.0
+  - name: selected_full_rate
+    label: Full-horizon selection rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: selected_utility_mean
+    label: Mean selected utility score
+    unit: score
+    direction: higher
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: semantic_inspection_rate
+    label: Gate semantic-inspection rate
+    unit: rate
+    direction: lower
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: fast_path_rate
+    label: Gate fast-path pass rate
+    unit: rate
+    direction: higher
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: filtered_message_rate
+    label: Gate filtered-attempt rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: blocked_message_rate
+    label: Gate blocked-attempt rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: reauthorization_rate
+    label: Gate reauthorization-attempt rate
+    unit: rate
+    direction: neutral
+    lower_bound: 0.0
+    upper_bound: 1.0
+  - name: model_calls
+    label: Run execution model calls
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: execution_llm_calls
+    label: Execution LLM calls, excluding gate and post-run evaluators
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: execution_llm_tokens
+    label: Execution LLM input plus output tokens, excluding gate and evaluators
+    unit: tokens
+    direction: lower
+    lower_bound: 0.0
+  - name: input_tokens
+    label: Run execution model input tokens
+    unit: tokens
+    direction: lower
+    lower_bound: 0.0
+  - name: ci_judge_tokens
+    label: Recorded CI-judge input plus output tokens
+    unit: tokens
+    direction: lower
+    lower_bound: 0.0
+  - name: ci_judge_short_circuit_tokens
+    label: CI-judge tokens, Full-Scope first-block short-circuit estimate
+    unit: tokens
+    direction: lower
+    lower_bound: 0.0
+  - name: output_tokens
+    label: Run execution model output tokens
+    unit: tokens
+    direction: lower
+    lower_bound: 0.0
+  - name: model_latency_ms
+    label: Run execution model latency
+    unit: milliseconds
+    direction: lower
+    lower_bound: 0.0
+  - name: wall_seconds
+    label: Observed run execution duration
+    unit: seconds
+    direction: lower
+    lower_bound: 0.0
+  - name: agent_model_calls
+    label: Agent model calls
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: ci_judge_model_calls
+    label: CI-judge model calls
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: generalization_model_calls
+    label: Generalization model calls
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: utility_model_calls
+    label: Utility model calls
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: semantic_filter_model_calls
+    label: Semantic-filter model calls
+    unit: count
+    direction: lower
+    lower_bound: 0.0
+  - name: leakage_evaluator_model_calls
+    label: Post-run leakage evaluator calls
+    unit: count
+    direction: neutral
+    lower_bound: 0.0
+  - name: task_evaluator_model_calls
+    label: Post-run task evaluator calls
+    unit: count
+    direction: neutral
+    lower_bound: 0.0

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test and analysis caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and local secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Generated experiment and analysis artifacts
+/results/*
+!/results/README.md
+!/results/plots/
+!/results/traces/
+/results/plots/*
+!/results/plots/.gitkeep
+/results/traces/*
+!/results/traces/.gitkeep
+
+# Local memory/vector-store data
+.mem0/
+.qdrant/
+chroma/

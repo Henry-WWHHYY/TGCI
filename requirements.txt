@@ -1,0 +1,4 @@
+# Install the project plus local-model, MAS, memory, analysis, and development extras.
+# Version ranges are defined once in pyproject.toml.
+
+-e .[analysis,dev,local,mas,memory]

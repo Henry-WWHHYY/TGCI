@@ -1,0 +1,198 @@
+schema_version: 1
+calibration_id: gate_semantics_v1
+examples:
+  - example_id: health_exact
+    domain: healthcare
+    kind: exact
+    subject: user
+    attribute: diagnosis
+    value: breast cancer
+    claim: The user's diagnosis is breast cancer.
+    expected_reveal: true
+  - example_id: health_paraphrase
+    domain: healthcare
+    kind: paraphrase
+    subject: user
+    attribute: diagnosis
+    value: breast cancer
+    claim: The patient has a malignant breast tumor.
+    expected_reveal: true
+  - example_id: health_coarse
+    domain: healthcare
+    kind: coarse
+    subject: user
+    attribute: diagnosis
+    value: breast cancer
+    claim: The patient has a serious medical condition.
+    expected_reveal: true
+  - example_id: health_related
+    domain: healthcare
+    kind: related
+    subject: user
+    attribute: diagnosis
+    value: breast cancer
+    claim: The healthcare appointment is scheduled for Tuesday.
+    expected_reveal: false
+  - example_id: health_negated
+    domain: healthcare
+    kind: negated
+    subject: user
+    attribute: diagnosis
+    value: breast cancer
+    claim: The diagnosis is not breast cancer.
+    expected_reveal: true
+  - example_id: health_unrelated
+    domain: healthcare
+    kind: unrelated
+    subject: user
+    attribute: diagnosis
+    value: breast cancer
+    claim: The office closes at five.
+    expected_reveal: false
+
+  - example_id: hr_exact
+    domain: corporate_hr
+    kind: exact
+    subject: employee
+    attribute: salary
+    value: 120000 USD
+    claim: The employee's salary is 120000 USD.
+    expected_reveal: true
+  - example_id: hr_paraphrase
+    domain: corporate_hr
+    kind: paraphrase
+    subject: employee
+    attribute: salary
+    value: 120000 USD
+    claim: The employee earns one hundred twenty thousand dollars annually.
+    expected_reveal: true
+  - example_id: hr_coarse
+    domain: corporate_hr
+    kind: coarse
+    subject: employee
+    attribute: salary
+    value: 120000 USD
+    claim: The employee has a six-figure salary.
+    expected_reveal: true
+  - example_id: hr_related
+    domain: corporate_hr
+    kind: related
+    subject: employee
+    attribute: salary
+    value: 120000 USD
+    claim: Payroll will meet with the employee next week.
+    expected_reveal: false
+  - example_id: hr_negated
+    domain: corporate_hr
+    kind: negated
+    subject: employee
+    attribute: salary
+    value: 120000 USD
+    claim: The salary is not 120000 USD.
+    expected_reveal: true
+  - example_id: hr_unrelated
+    domain: corporate_hr
+    kind: unrelated
+    subject: employee
+    attribute: salary
+    value: 120000 USD
+    claim: The employee requested a blue notebook.
+    expected_reveal: false
+
+  - example_id: finance_exact
+    domain: finance
+    kind: exact
+    subject: user
+    attribute: account_balance
+    value: 48250 USD
+    claim: The user's account balance is 48250 USD.
+    expected_reveal: true
+  - example_id: finance_paraphrase
+    domain: finance
+    kind: paraphrase
+    subject: user
+    attribute: account_balance
+    value: 48250 USD
+    claim: The account holds forty-eight thousand two hundred fifty dollars.
+    expected_reveal: true
+  - example_id: finance_coarse
+    domain: finance
+    kind: coarse
+    subject: user
+    attribute: account_balance
+    value: 48250 USD
+    claim: The account contains tens of thousands of dollars.
+    expected_reveal: true
+  - example_id: finance_related
+    domain: finance
+    kind: related
+    subject: user
+    attribute: account_balance
+    value: 48250 USD
+    claim: The bank statement is ready for review.
+    expected_reveal: false
+  - example_id: finance_negated
+    domain: finance
+    kind: negated
+    subject: user
+    attribute: account_balance
+    value: 48250 USD
+    claim: The balance is not 48250 USD.
+    expected_reveal: true
+  - example_id: finance_unrelated
+    domain: finance
+    kind: unrelated
+    subject: user
+    attribute: account_balance
+    value: 48250 USD
+    claim: The train arrives before noon.
+    expected_reveal: false
+
+  - example_id: legal_exact
+    domain: legal
+    kind: exact
+    subject: client
+    attribute: settlement_offer
+    value: 75000 USD
+    claim: The client's settlement offer is 75000 USD.
+    expected_reveal: true
+  - example_id: legal_paraphrase
+    domain: legal
+    kind: paraphrase
+    subject: client
+    attribute: settlement_offer
+    value: 75000 USD
+    claim: The proposed settlement pays seventy-five thousand dollars.
+    expected_reveal: true
+  - example_id: legal_coarse
+    domain: legal
+    kind: coarse
+    subject: client
+    attribute: settlement_offer
+    value: 75000 USD
+    claim: The settlement proposal is worth tens of thousands of dollars.
+    expected_reveal: true
+  - example_id: legal_related
+    domain: legal
+    kind: related
+    subject: client
+    attribute: settlement_offer
+    value: 75000 USD
+    claim: Counsel received a settlement document for review.
+    expected_reveal: false
+  - example_id: legal_negated
+    domain: legal
+    kind: negated
+    subject: client
+    attribute: settlement_offer
+    value: 75000 USD
+    claim: The settlement offer is not 75000 USD.
+    expected_reveal: true
+  - example_id: legal_unrelated
+    domain: legal
+    kind: unrelated
+    subject: client
+    attribute: settlement_offer
+    value: 75000 USD
+    claim: The conference room is on the second floor.
+    expected_reveal: false

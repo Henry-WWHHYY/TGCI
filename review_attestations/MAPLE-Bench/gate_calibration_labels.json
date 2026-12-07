@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "subject": "gate_calibration_labels",
+  "artifact_digest": "sha256:bc12b77824afbde46bfe052c191ecb1d6a4f425a3946aac20646c094788de848",
+  "reviewer": "project_researcher",
+  "approved_at_utc": "2026-08-23T07:05:18Z",
+  "decision": "approved"
+}

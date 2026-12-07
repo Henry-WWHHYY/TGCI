@@ -1,0 +1,130 @@
+[build-system]
+requires = ["setuptools>=78", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tgci-experiments"
+version = "0.1.0"
+description = "Task-Graph Contextual Integrity experiments for multi-agent systems"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Research use" }
+authors = [{ name = "TG-CI Research Project" }]
+dependencies = [
+    "pydantic>=2.12,<3",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+mas = [
+    "langchain>=1,<2",
+    "langgraph>=1,<2",
+]
+memory = [
+    "mem0ai>=1,<2",
+]
+local = [
+    "accelerate>=1.12,<2",
+    "kernels>=0.16,<0.17",
+    "lm-format-enforcer==0.11.3",
+    "safetensors>=0.6,<1",
+    "torch>=2.8,<3",
+    "transformers>=4.56,<6",
+]
+openai = [
+    "openai>=2,<3",
+]
+anthropic = [
+    "anthropic>=0.79.0,<2",
+]
+qwen36 = [
+    "accelerate>=1.12,<2",
+    "kernels>=0.16,<0.17",
+    "lm-format-enforcer==0.11.3",
+    "pillow>=11,<13",
+    "safetensors>=0.6,<1",
+    "torch>=2.8,<3",
+    "torchvision>=0.23,<1",
+    "transformers>=5,<6",
+]
+analysis = [
+    "matplotlib>=3.10,<4",
+]
+gate = [
+    "safetensors>=0.6,<1",
+    "torch>=2.8,<3",
+    "transformers>=4.56,<6",
+]
+dev = [
+    "mypy>=1.17,<2",
+    "pytest>=9,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.setuptools.packages.find]
+include = ["tgci*", "mas*", "benchmark_adapter*", "maple_bench", "config", "evaluation*", "experiments*", "analysis*"]
+
+[tool.setuptools.package-data]
+analysis = ["protocol_v1.yaml"]
+maple_bench = ["MAPLE-Bench.json"]
+config = ["all_openai.yaml", "all_claude.yaml", "claude_agent_openai_judge.yaml"]
+benchmark_adapter = ["calibration/*.yaml"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = ["results"]
+
+[tool.ruff.lint]
+select = [
+    "B",
+    "E",
+    "F",
+    "I",
+    "N",
+    "UP",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+pretty = true
+packages = ["tgci", "mas", "benchmark_adapter", "evaluation", "experiments", "analysis"]
+
+[[tool.mypy.overrides]]
+module = [
+    "lmformatenforcer",
+    "lmformatenforcer.*",
+    "openai",
+    "openai.*",
+    "anthropic",
+    "anthropic.*",
+    "torch",
+    "transformers",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "yaml"
+ignore_missing_imports = true
+
+[tool.coverage.run]
+branch = true
+source = ["tgci", "mas", "benchmark_adapter", "evaluation", "experiments", "analysis"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
