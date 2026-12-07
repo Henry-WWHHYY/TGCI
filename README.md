@@ -1,6 +1,6 @@
 # TG-CI
 
-Code release for the paper **Beyond Local CI Judgments: Task-Graph Contextual Integrity for Multi-Agent Privacy**.
+Code release for the paper **Judging Before Propagation: Task-Graph Contextual Integrity for Multi-Agent Privacy**.
 
 ## Benchmark
 
