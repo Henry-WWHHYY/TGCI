@@ -48,5 +48,4 @@ python -m analysis \
   --output-root results/analysis
 ```
 
-This produces evaluation tables and figures. Detailed configuration and usage
-are retained in [Option_README.md](Option_README.md).
+This produces evaluation tables and figures.
